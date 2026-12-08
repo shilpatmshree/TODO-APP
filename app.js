@@ -105,5 +105,35 @@
     }
   });
 
+  // ---------- Dark mode ----------
+
+  const THEME_KEY = "theme";
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeIcon = themeToggle.querySelector(".theme-icon");
+  const themeLabel = themeToggle.querySelector(".theme-label");
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    const isDark = theme === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    // The button names the mode you will switch TO.
+    themeIcon.textContent = isDark ? "☀️" : "🌙";
+    themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+  }
+
+  themeToggle.addEventListener("click", function () {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (err) {
+      // Storage unavailable – the theme still switches for this visit.
+    }
+  });
+
+  // The inline script in index.html already chose the starting theme.
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
   render();
 })();
